@@ -9,15 +9,22 @@ export default function Home() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState<[]>([]);
 
-  const addTask = () => {
-    if (task.trim() === "") return;
-    setTasks([...tasks, task]);
-    setTask("");
-  };
+  function addTask() {
+
+  if (task.trim() === "") {
+    return; 
+  }
+
+  
+  const yeniListe = [...tasks, task]; 
+  setTasks(yeniListe);
+
+  setTask("");
+}
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
-      <Card className="w-full max-w-sm shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-black-500 p-4">
+      <Card className="">
         <CardHeader>
           <CardTitle className="text-lg font-bold">Görev Ekle</CardTitle>
         </CardHeader>
